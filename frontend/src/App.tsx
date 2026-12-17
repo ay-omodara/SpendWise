@@ -1,9 +1,19 @@
+import { useState } from 'react'
 import Welcome from './pages/Welcome'
+import Onboarding from './pages/onboarding'
 import './pages/Welcome.css'
+import './pages/onboarding.css'
 
 function App() {
+  const [started, setStarted] = useState(false)
   return (
-    <Welcome onStart={() => {}} />
+    <>
+      {!started ? (
+        <Welcome onStart={() => setStarted(true)} />
+      ) : (
+        <Onboarding />
+      )}
+    </>
   )
 }
 

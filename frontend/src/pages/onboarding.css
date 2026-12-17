@@ -1,0 +1,148 @@
+
+.onboarding-page {
+  min-height: 100vh;
+  background: #f6f7f3;
+  color: #17291f;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+
+.onboarding-header {
+  height: 90px;
+  display: flex;
+  align-items: center;
+  padding: 0 8%;
+  background: #102b20;
+  color: #f5f5ed;
+}
+
+.onboarding-header h2 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -0.8px;
+}
+
+/* Main content */
+
+.onboarding-content {
+  width: 100%;
+  max-width: 540px;
+  margin: 75px auto;
+  padding: 0 24px;
+  animation: onboarding-appear 0.7s ease both;
+}
+
+.onboarding-eyebrow {
+  color: #718477;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.onboarding-content h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 5vw, 48px);
+  font-weight: 400;
+  letter-spacing: -1.8px;
+  line-height: 1.15;
+  margin: 0 0 14px;
+}
+
+.onboarding-content > p:not(.onboarding-eyebrow) {
+  color: #7b867e;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 42px;
+}
+
+/* Form */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #34483b;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  height: 56px;
+  padding: 0 17px;
+  border: 1px solid #e0e5df;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #17291f;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #527762;
+  box-shadow: 0 0 0 3px rgba(82, 119, 98, 0.1);
+}
+
+.form-group input::placeholder {
+  color: #b1b9b2;
+}
+
+/* Button */
+
+.onboarding-content button {
+  width: 100%;
+  height: 56px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #173d2c;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.onboarding-content button:hover {
+  background: #24563e;
+  transform: translateY(-2px);
+}
+
+/* Animation */
+
+@keyframes onboarding-appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .onboarding-header {
+    height: 75px;
+    padding: 0 24px;
+  }
+
+  .onboarding-content {
+    margin: 55px auto;
+  }
+}
