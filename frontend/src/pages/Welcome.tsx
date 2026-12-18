@@ -1,3 +1,4 @@
+import './Welcome.css'
 
 interface WelcomeProps {
   onStart: () => void

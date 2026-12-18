@@ -1,0 +1,159 @@
+
+/* Main dashboard layout */
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f5f7f5;
+}
+
+.dashboard-content {
+  flex: 1;
+  min-width: 0;
+  padding: 40px;
+}
+
+/* Dashboard header */
+
+.dashboard-header {
+  margin-bottom: 35px;
+}
+
+.dashboard-header h1 {
+  color: #18372d;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+  margin-bottom: 8px;
+}
+
+.dashboard-header p {
+  color: #7a8982;
+  font-size: 15px;
+}
+
+/* Financial summary cards */
+
+.dashboard-main {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.summary-card {
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 14px;
+  border: 1px solid #e8eee9;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(24, 55, 45, 0.06);
+}
+
+.summary-card p {
+  color: #7a8982;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.summary-card h2 {
+  color: #18372d;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+  margin-bottom: 10px;
+}
+
+.summary-card span {
+  color: #8b9992;
+  font-size: 12px;
+}
+
+/* Spending overview */
+
+.spending-overview {
+  grid-column: 1 / -1;
+  background-color: #ffffff;
+  border: 1px solid #e8eee9;
+  border-radius: 14px;
+  padding: 28px;
+  margin-top: 8px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  color: #18372d;
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.section-heading p {
+  color: #87938d;
+  font-size: 13px;
+}
+
+.section-heading span {
+  background-color: #edf3ef;
+  color: #315c49;
+  padding: 8px 13px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.spending-chart {
+  min-height: 220px;
+}
+.summary-card h2 {
+  white-space: nowrap;
+  font-size: 23px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+  .dashboard-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .spending-overview {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-content {
+    padding: 24px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-main {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-content {
+    padding: 18px;
+  }
+
+  .summary-card {
+    padding: 20px;
+  }
+
+  .spending-overview {
+    padding: 20px;
+  }
+}

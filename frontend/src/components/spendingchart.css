@@ -1,0 +1,79 @@
+
+/* Spending chart container */
+
+.spendingchart-main {
+  width: 100%;
+  padding-top: 5px;
+}
+
+/* Chart heading */
+
+.spendingchart-main h2 {
+  color: #18372d;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  margin-bottom: 6px;
+}
+
+.spendingchart-main > p {
+  color: #87938d;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+/* Category list */
+
+.chart-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Individual category */
+
+.chart-category {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Category name and amount */
+
+.category-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.category-details span:first-child {
+  color: #52645a;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.category-details span:last-child {
+  color: #18372d;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bar background */
+
+.bar-background {
+  width: 100%;
+  height: 10px;
+  background-color: #edf1ed;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* Actual spending bar */
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #326b50, #548b68);
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}

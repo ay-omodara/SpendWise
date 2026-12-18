@@ -1,17 +1,25 @@
+
 import { useState } from 'react'
+
 import Welcome from './pages/Welcome'
 import Onboarding from './pages/onboarding'
-import './pages/Welcome.css'
-import './pages/onboarding.css'
+import Dashboard from './pages/Dashboard'
+import type { UserProfile } from './pages/onboarding'
 
 function App() {
   const [started, setStarted] = useState(false)
+  const [profile, setProfile] = useState<UserProfile | null>(null)
+
   return (
     <>
-      {!started ? (
-        <Welcome onStart={() => setStarted(true)} />
+      {started ? (
+        profile ? (
+          <Dashboard profile={profile} />
+        ) : (
+          <Onboarding onComplete={(userProfile) => setProfile(userProfile)} />
+        )
       ) : (
-        <Onboarding />
+        <Welcome onStart={() => setStarted(true)} />
       )}
     </>
   )
