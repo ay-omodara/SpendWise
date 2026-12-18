@@ -117,6 +117,12 @@
   white-space: nowrap;
   font-size: 23px;
 }
+.recent-transaction {
+  grid-column: span 2;
+}
+.monthly-budget {
+  grid-column: span 2;
+}
 
 /* Responsive layout */
 

@@ -3,7 +3,8 @@ import type { UserProfile } from './onboarding'
 import Sidebar from '../components/Sidebar'
 import './Dashboard.css'
 import SpendingChart from '../components/spendingchart'
-
+import RecentTransaction from '../components/RecentTransaction'
+import MonthlyBudget from '../components/MonthlyBudget'
 interface DashboardProps {
   profile: UserProfile
 }
@@ -77,7 +78,14 @@ function Dashboard({ profile }: DashboardProps) {
             <div className="spending-chart">
               <SpendingChart/>
             </div>
+            
           </section>
+          <div className='recent-transaction'>
+              <RecentTransaction/>
+          </div>
+          <div className='monthly-budget'>
+             <MonthlyBudget profile={profile} />
+          </div>
 
         </div>
       </section>

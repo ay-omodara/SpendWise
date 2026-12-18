@@ -1,0 +1,115 @@
+
+.monthly-budget {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border: 1px solid #e8eee9;
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.monthly-budget > h2 {
+  color: #18372d;
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 28px;
+}
+
+.budget-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 24px;
+  min-height: 180px;
+}
+
+/* Circular progress indicator */
+
+.budget-circle {
+  width: 145px;
+  height: 145px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    #43805b 0% var(--spending-progress),
+    #e8eee9 var(--spending-progress) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.budget-circle-inner {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.budget-circle-inner h3 {
+  color: #18372d;
+  font-size: 27px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.budget-circle-inner p {
+  color: #87938d;
+  font-size: 12px;
+}
+
+/* Financial details */
+
+.budget-details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.budget-details p {
+  color: #87938d;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.budget-details h3 {
+  color: #18372d;
+  font-size: 19px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+  .budget-content {
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .budget-circle {
+    width: 125px;
+    height: 125px;
+  }
+
+  .budget-circle-inner {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+@media (max-width: 480px) {
+  .monthly-budget {
+    padding: 20px;
+  }
+
+  .budget-content {
+    justify-content: space-around;
+    flex-wrap: wrap;
+  }
+}
