@@ -1,30 +1,43 @@
 
 import './spendingchart.css'
+import type { Expense } from '../types/expense'
 
-function SpendingChart() {
+interface SpendingChartProps {
+  expenses: Expense[]
+}
 
-  const expenses = [
-    { name: 'Rent', amount: 400 },
-    { name: 'Groceries', amount: 200 },
-    { name: 'Transport', amount: 100 },
-    { name: 'Entertainment', amount: 90 },
-    { name: 'Other', amount: 60 }
-  ]
+function SpendingChart({ expenses }: SpendingChartProps) {
+
+  // Group expenses by category
+  const categoryTotals = expenses.reduce((totals, expense) => {
+    totals[expense.category] =
+      (totals[expense.category] || 0) + expense.amount
+
+    return totals
+  }, {} as Record<string, number>)
+
+  // Convert category totals into an array
+  const chartData = Object.entries(categoryTotals).map(([name, amount]) => ({
+    name,
+    amount
+  }))
 
   // Find the highest spending category
-  const maxAmount = Math.max(...expenses.map((expense) => expense.amount))
+  const maxAmount = Math.max(0, ...chartData.map((expense) => expense.amount))
 
   return (
-    <main className="spendingchart-main">
+    <section className="spendingchart-main">
 
       <h2>Spending Overview</h2>
       <p>Your spending breakdown this month.</p>
 
       <div className="chart-categories">
 
-        {expenses.map((expense) => {
+        {chartData.map((expense) => {
 
-          const barWidth = (expense.amount / maxAmount) * 100
+          const barWidth = maxAmount > 0
+            ? (expense.amount / maxAmount) * 100
+            : 0
 
           return (
             <div className="chart-category" key={expense.name}>
@@ -47,7 +60,7 @@ function SpendingChart() {
 
       </div>
 
-    </main>
+    </section>
   )
 }
 

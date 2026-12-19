@@ -1,19 +1,62 @@
 
+import { useState } from 'react'
 import type { UserProfile } from './onboarding'
+import type { Expense } from '../types/expense'
+
 import Sidebar from '../components/Sidebar'
-import './Dashboard.css'
 import SpendingChart from '../components/spendingchart'
 import RecentTransaction from '../components/RecentTransaction'
 import MonthlyBudget from '../components/MonthlyBudget'
+
+import './Dashboard.css'
+
 interface DashboardProps {
   profile: UserProfile
 }
 
 function Dashboard({ profile }: DashboardProps) {
 
-  // Temporary financial data
-  const monthlyExpenses = 850
+  // Shared expense data
+  const [expenses, setExpenses] = useState<Expense[]>([
+    {
+      id: 1,
+      description: 'Weekly groceries',
+      category: 'Food',
+      amount: 120,
+      date: '2026-12-18'
+    },
+    {
+      id: 2,
+      description: 'Monthly rent',
+      category: 'Housing',
+      amount: 400,
+      date: '2026-12-17'
+    },
+    {
+      id: 3,
+      description: 'Bus fare',
+      category: 'Transport',
+      amount: 30,
+      date: '2026-12-16'
+    },
+    {
+      id: 4,
+      description: 'Movie ticket',
+      category: 'Entertainment',
+      amount: 25,
+      date: '2026-12-15'
+    }
+  ])
+
+  // Calculate total monthly expenses
+  const monthlyExpenses = expenses.reduce((total, expense) => {
+    return total + expense.amount
+  }, 0)
+
+  // Temporary previous balance
   const previousBalance = 1200
+
+  // Calculate available balance
   const availableBalance = profile.userIncome - monthlyExpenses
 
   return (
@@ -76,15 +119,20 @@ function Dashboard({ profile }: DashboardProps) {
             </div>
 
             <div className="spending-chart">
-              <SpendingChart/>
+              <SpendingChart expenses={expenses} />
             </div>
-            
           </section>
-          <div className='recent-transaction'>
-              <RecentTransaction/>
+
+          {/* Recent transactions */}
+
+          <div className="recent-transaction">
+            <RecentTransaction expenses={expenses} />
           </div>
-          <div className='monthly-budget'>
-             <MonthlyBudget profile={profile} />
+
+          {/* Monthly budget */}
+
+          <div className="monthly-budget">
+            <MonthlyBudget profile={profile} expenses={expenses} />
           </div>
 
         </div>
