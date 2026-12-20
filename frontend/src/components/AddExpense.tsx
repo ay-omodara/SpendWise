@@ -4,8 +4,9 @@ import type { Expense } from "../types/expense";
 
 interface AddExpenseProps{
     closeModal: () => void
+    onAddExpense: (expense: Expense) => void
 }
-function AddExpense({ closeModal }: AddExpenseProps) {
+function AddExpense({ closeModal, onAddExpense }:AddExpenseProps) {
     const [description, setDescription] = useState('')
     const [value, setValue] = useState('')
     const [date, setDate] = useState(
@@ -14,7 +15,14 @@ function AddExpense({ closeModal }: AddExpenseProps) {
     const [category, setCategory] = useState('')
     function handleSubmit(event: FormEvent<HTMLFormElement>){
         event.preventDefault()
-
+      const newExpense: Expense = {
+        id: Date.now(),
+        description: description,
+        amount: Number(value),
+        date: date,
+        category: category
+        }
+        onAddExpense(newExpense)
     }
 
   return (
@@ -38,8 +46,9 @@ function AddExpense({ closeModal }: AddExpenseProps) {
             <label>Description</label>
             <input type="text" 
             placeholder="What did you spend on?" 
-            value={description  }
-            onChange={(event) => setDescription(event.target.value)}/>
+            value={description}
+            onChange={(event) => setDescription(event.target.value)}
+            required/>
           </div>
 
           <div className="expense-form-group">
@@ -47,14 +56,16 @@ function AddExpense({ closeModal }: AddExpenseProps) {
             <input type="number" 
             placeholder="0.00" 
             value={value}
-            onChange={(event) => setValue(event.target.value)}/>
+            onChange={(event) => setValue(event.target.value)}
+            required/>
           </div>
 
           <div className="expense-form-group">
             <label>Category</label>
             <select
             value={category}
-            onChange={(event) => setCategory(event.target.value)}>
+            onChange={(event) => setCategory(event.target.value)}
+            required>
               <option>Food</option>
               <option>Housing</option>
               <option>Transport</option>
@@ -68,7 +79,8 @@ function AddExpense({ closeModal }: AddExpenseProps) {
             <label>Date</label>
             <input type="date"
             value={date}
-            onChange={(event) => setDate(event.target.value)}/>
+            onChange={(event) => setDate(event.target.value)}
+            required/>
           </div>
 
           <div className="expense-form-actions">
