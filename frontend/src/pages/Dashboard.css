@@ -17,6 +17,9 @@
 
 .dashboard-header {
   margin-bottom: 35px;
+   display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .dashboard-header h1 {
@@ -122,6 +125,26 @@
 }
 .monthly-budget {
   grid-column: span 2;
+}
+.add-expense-btn {
+  background-color: #245c3a;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.add-expense-btn:hover {
+  background-color: #19472c;
+  transform: translateY(-2px);
+}
+
+.add-expense-btn:active {
+  transform: translateY(0);
 }
 
 /* Responsive layout */

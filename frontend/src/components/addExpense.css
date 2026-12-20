@@ -1,0 +1,154 @@
+
+.expense-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(12, 24, 17, 0.65);
+  backdrop-filter: blur(5px);
+}
+
+.expense-modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 32px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+  animation: modalAppear 0.25s ease-out;
+}
+
+.expense-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.expense-modal-header h2 {
+  margin: 0 0 7px;
+  color: #183d29;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.expense-modal-header p {
+  margin: 0;
+  color: #7b8980;
+  font-size: 14px;
+}
+
+.expense-modal-header button {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: #f0f4f1;
+  color: #42604b;
+  font-size: 23px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.expense-modal-header button:hover {
+  background: #e1eae3;
+}
+
+.expense-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.expense-form-group label {
+  color: #263d2e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.expense-form-group input,
+.expense-form-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #dce5de;
+  border-radius: 9px;
+  outline: none;
+  background: #fafcfb;
+  color: #263d2e;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.expense-form-group input:focus,
+.expense-form-group select:focus {
+  border-color: #397a50;
+  box-shadow: 0 0 0 3px rgba(57, 122, 80, 0.12);
+}
+
+.expense-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.expense-form-actions button {
+  padding: 12px 20px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.expense-form-actions button[type="button"] {
+  border: 1px solid #dce5de;
+  background: #ffffff;
+  color: #526359;
+}
+
+.expense-form-actions button[type="button"]:hover {
+  background: #f1f5f2;
+}
+
+.expense-form-actions button[type="submit"] {
+  border: none;
+  background: #245c3a;
+  color: #ffffff;
+}
+
+.expense-form-actions button[type="submit"]:hover {
+  background: #19472c;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .expense-modal {
+    padding: 24px 20px;
+  }
+
+  .expense-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .expense-form-actions button {
+    width: 100%;
+  }
+}

@@ -9,17 +9,22 @@ import type { UserProfile } from './pages/onboarding'
 function App() {
   const [started, setStarted] = useState(false)
   const [profile, setProfile] = useState<UserProfile | null>(null)
-
+  function onStart(){
+    setStarted(true)
+  }
+  function handleComplete(userProfile: UserProfile) {
+  setProfile(userProfile)
+  }
   return (
     <>
       {started ? (
         profile ? (
           <Dashboard profile={profile} />
         ) : (
-          <Onboarding onComplete={(userProfile) => setProfile(userProfile)} />
+          <Onboarding onComplete={handleComplete} />
         )
       ) : (
-        <Welcome onStart={() => setStarted(true)} />
+        <Welcome onStart={onStart} />
       )}
     </>
   )

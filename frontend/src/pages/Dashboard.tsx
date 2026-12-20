@@ -7,6 +7,7 @@ import Sidebar from '../components/Sidebar'
 import SpendingChart from '../components/spendingchart'
 import RecentTransaction from '../components/RecentTransaction'
 import MonthlyBudget from '../components/MonthlyBudget'
+import AddExpense from '../components/AddExpense'
 
 import './Dashboard.css'
 
@@ -15,7 +16,13 @@ interface DashboardProps {
 }
 
 function Dashboard({ profile }: DashboardProps) {
-
+  const [showModal, setShowModal] = useState(false)
+  function handleOpenModal(){
+    setShowModal(true)
+  }
+  function handleCloseModal(){
+    setShowModal(false)
+  }
   // Shared expense data
   const [expenses, setExpenses] = useState<Expense[]>([
     {
@@ -66,8 +73,16 @@ function Dashboard({ profile }: DashboardProps) {
       <section className="dashboard-content">
 
         <header className="dashboard-header">
-          <h1>Welcome, {profile.userName}!</h1>
-          <p>Here's an overview of your finances.</p>
+          <div>
+            <h1>Welcome, {profile.userName}!</h1>
+            <p>Here's an overview of your finances.</p>
+          </div>
+          <button
+              className="add-expense-btn"
+              onClick={handleOpenModal}
+            >
+              + Add Expense
+           </button>
         </header>
 
         <div className="dashboard-main">
@@ -105,7 +120,7 @@ function Dashboard({ profile }: DashboardProps) {
             </h2>
             <span>Balance from last month</span>
           </div>
-
+         
           {/* Spending overview */}
 
           <section className="spending-overview">
@@ -137,6 +152,7 @@ function Dashboard({ profile }: DashboardProps) {
 
         </div>
       </section>
+      {showModal && <AddExpense closeModal={handleCloseModal}/>}
     </main>
   )
 }
