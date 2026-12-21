@@ -1,9 +1,8 @@
-
 import { useState } from 'react'
 import type { UserProfile } from './onboarding'
 import type { Expense } from '../types/expense'
+import type { Page } from '../App'
 
-import Sidebar from '../components/sidebar'
 import SpendingChart from '../components/spendingchart'
 import RecentTransaction from '../components/RecentTransaction'
 import MonthlyBudget from '../components/MonthlyBudget'
@@ -13,9 +12,15 @@ import './Dashboard.css'
 
 interface DashboardProps {
   profile: UserProfile
+  expenses: Expense[]
+  onAddExpense: (newExpense: Expense) => void
 }
 
-function Dashboard({ profile }: DashboardProps) {
+function Dashboard({
+  profile,
+  expenses,
+  onAddExpense
+}: DashboardProps) {
   const [showModal, setShowModal] = useState(false)
 
   function handleOpenModal() {
@@ -26,47 +31,9 @@ function Dashboard({ profile }: DashboardProps) {
     setShowModal(false)
   }
 
-  // Sidebar state
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true)
-
-  function handleToggleSidebar() {
-    setIsSidebarOpen(!isSidebarOpen)
-  }
-
-  // Shared expense data
-  const [expenses, setExpenses] = useState<Expense[]>([
-    {
-      id: 1,
-      description: 'Weekly groceries',
-      category: 'Food',
-      amount: 120,
-      date: '2026-12-18'
-    },
-    {
-      id: 2,
-      description: 'Monthly rent',
-      category: 'Housing',
-      amount: 400,
-      date: '2026-12-17'
-    },
-    {
-      id: 3,
-      description: 'Bus fare',
-      category: 'Transport',
-      amount: 30,
-      date: '2026-12-16'
-    },
-    {
-      id: 4,
-      description: 'Movie ticket',
-      category: 'Entertainment',
-      amount: 25,
-      date: '2026-12-15'
-    }
-  ])
-
+  // Add expense and close modal
   function handleAddExpense(newExpense: Expense) {
-    setExpenses([...expenses, newExpense])
+    onAddExpense(newExpense)
     setShowModal(false)
   }
 
@@ -83,10 +50,6 @@ function Dashboard({ profile }: DashboardProps) {
 
   return (
     <main className="dashboard">
-      <Sidebar
-        isSidebarOpen={isSidebarOpen}
-        handleToggleSidebar={handleToggleSidebar}
-      />
 
       <section className="dashboard-content">
 

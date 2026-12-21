@@ -1,4 +1,5 @@
 import './sidebar.css'
+import type { Page } from '../App'
 import {
   LayoutDashboard,
   Receipt,
@@ -9,8 +10,9 @@ import {
 interface SidebarProps {
   isSidebarOpen: boolean
   handleToggleSidebar: () => void
+  navigatePage: (page: Page)=> void
 }
-function Sidebar({ isSidebarOpen, handleToggleSidebar } : SidebarProps) {
+function Sidebar({ isSidebarOpen, handleToggleSidebar, navigatePage } : SidebarProps) {
   return (
     <aside className={isSidebarOpen ? "sidebar open" : "sidebar closed"}>
       <div className="sidebar-brand">
@@ -21,19 +23,24 @@ function Sidebar({ isSidebarOpen, handleToggleSidebar } : SidebarProps) {
       </div>
       
       <nav className="sidebar-navigation">
-        <a href="#">
+        <a href="#"
+          onClick={() => navigatePage('dashboard')}>
           <LayoutDashboard size={20}/>
           {isSidebarOpen && <span>Dashboard</span>}</a>
-        <a href="#">
+        <a href="#"
+        onClick={() => navigatePage('transactions')}>
         <Receipt size={20}/>
           {isSidebarOpen && <span>Transactions</span>}</a>
-        <a href="#">
+        <a href="#"
+        onClick={() => navigatePage('analytics')}>
           <ChartNoAxesColumnIncreasing size={20}/>
           {isSidebarOpen && <span>Analytics</span>}</a>
-        <a href="#">
+        <a href="#"
+        onClick={() => navigatePage('categories')}>
           <Folder size={20}/>
           {isSidebarOpen && <span>Categories</span>}</a>
-        <a href="#">
+        <a href="#"
+        onClick={() => navigatePage('settings')}>
           <Settings size={20}/>
           {isSidebarOpen && <span>Settings</span>}</a>
       </nav>
