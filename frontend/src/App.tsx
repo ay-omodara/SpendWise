@@ -74,7 +74,29 @@ function App() {
   function handleToggleSidebar() {
     setIsSidebarOpen(!isSidebarOpen)
   }
+  function handleEditExpense(updatedExpense: Expense) {
+    setExpenses(
+        expenses.map((expense) =>
+            expense.id === updatedExpense.id
+                ? updatedExpense
+                : expense
+        )
+    )
+}
+function handleDuplicateExpense(expense: Expense) {
+    const duplicatedExpense: Expense = {
+        ...expense,
+        id: Date.now()
+    }
 
+    setExpenses([...expenses, duplicatedExpense])
+}
+function handleDeleteExpense(expenseId: number) {
+
+    setExpenses(
+        expenses.filter((expense) => expense.id !== expenseId)
+    )
+}
   return (
     <>
       {!started ? (
@@ -90,7 +112,7 @@ function App() {
             handleToggleSidebar={handleToggleSidebar}
           />
 
-          <main className="app-content">
+          <main className={`app-content ${isSidebarOpen ? 'sidebar-expanded' : 'sidebar-collapsed'}`}>
             {activePage === 'dashboard' ? (
               <Dashboard
                 profile={profile}
@@ -98,7 +120,7 @@ function App() {
                 onAddExpense={handleAddExpense}
               />
             ) : activePage === 'transactions' ? (
-              <Transactions expenses={expenses} profile={profile} />
+              <Transactions expenses={expenses} profile={profile} handleEditExpense = {handleEditExpense} handleDuplicateExpense = {handleDuplicateExpense} handleDeleteExpense = {handleDeleteExpense}/>
             ) : activePage === 'analytics' ? (
               <div>Analytics page coming soon</div>
             ) : activePage === 'categories' ? (

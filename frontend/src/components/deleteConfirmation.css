@@ -1,0 +1,111 @@
+
+.delete-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 24, 19, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.delete-modal {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: deleteModalAppear 0.2s ease;
+}
+
+.delete-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #fce8e8;
+    color: #d14343;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.delete-modal-content h2 {
+    color: #183b2d;
+    font-size: 21px;
+    margin: 0 0 10px;
+}
+
+.delete-modal-content p {
+    color: #718078;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.delete-modal-content strong {
+    color: #263b32;
+}
+
+.delete-modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.delete-modal-actions button {
+    flex: 1;
+    padding: 12px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cancel-delete-button {
+    background: #ffffff;
+    border: 1px solid #dce5df;
+    color: #354b40;
+}
+
+.cancel-delete-button:hover {
+    background: #f2f5f3;
+}
+
+.confirm-delete-button {
+    background: #c83e3e;
+    border: 1px solid #c83e3e;
+    color: #ffffff;
+}
+
+.confirm-delete-button:hover {
+    background: #a92f2f;
+}
+
+@keyframes deleteModalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .delete-modal {
+        padding: 24px;
+    }
+
+    .delete-modal-actions {
+        flex-direction: column-reverse;
+    }
+}

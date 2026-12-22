@@ -1,4 +1,4 @@
-```css
+
 /* =================================
    TRANSACTIONS PAGE
 ================================= */
@@ -10,6 +10,9 @@
   background: #f6f8f6;
   color: #172b24;
   padding-left: 50px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 /* =================================
@@ -21,8 +24,11 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 35px;
+  flex-shrink: 0;
 }
-
+.transactions-header{
+    flex-shrink: 0;
+}
 .transactions-header h1 {
   font-size: 30px;
   font-weight: 700;
@@ -35,6 +41,34 @@
   font-size: 14px;
   color: #87938c;
   margin: 0;
+}
+
+.transaction-search {
+  width: 100%;
+  margin: 20px 0;
+}
+
+.transaction-search input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid #e2e8e5;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #1c3029;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.transaction-search input::placeholder {
+  color: #9aa8a1;
+}
+
+.transaction-search input:focus {
+  border-color: #245c46;
+  box-shadow: 0 0 0 3px rgba(36, 92, 70, 0.1);
 }
 
 /* =================================
@@ -102,7 +136,7 @@
 
 .transaction-row {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(100px, 1fr) minmax(100px, 1fr);
+  grid-template-columns: minmax(0, 1fr) 180px 120px 40px;
   align-items: center;
   gap: 20px;
   padding: 21px 26px;
@@ -144,6 +178,28 @@
   text-align: right;
   white-space: nowrap;
 }
+.transaction-menu-button {
+  border: none;
+  background: transparent;
+  color: #718078;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.transaction-menu-button:hover {
+  background: #edf2ef;
+  color: #245c46;
+}
+.transaction-date {
+  width: 180px;
+  text-align: center;
+  margin: 0;
+  white-space: nowrap;
+}
 
 /* =================================
    RESPONSIVE DESIGN
@@ -161,6 +217,108 @@
   .transaction-summary-card {
     padding: 20px;
   }
+}
+```css
+/* Keep the transactions page within the viewport */
+.transactions-page {
+  height: 100vh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Keep the heading and summary cards visible */
+.transactions-header,
+.transaction-summary {
+  flex-shrink: 0;
+}
+
+/* Only the transaction list scrolls */
+.transactions-container {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Optional: smooth scrollbar */
+.transactions-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.transactions-container::-webkit-scrollbar-thumb {
+  background: #cbd7cf;
+  border-radius: 10px;
+}
+
+.transactions-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* Transaction row positioning */
+.transaction-row {
+    position: relative;
+}
+
+/* Three-dot button */
+.transaction-menu-button {
+    border: none;
+    background: transparent;
+    color: #718078;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+}
+
+.transaction-menu-button:hover {
+    background: #edf2ef;
+    color: #245c46;
+}
+
+/* Dropdown container */
+.transaction-dropdown {
+    position: absolute;
+    top: calc(100% - 5px);
+    right: 25px;
+    width: 190px;
+    background: #ffffff;
+    border: 1px solid #e5ebe7;
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+/* Dropdown buttons */
+.transaction-dropdown button {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #263b32;
+    text-align: left;
+    font-size: 13px;
+    padding: 11px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.transaction-dropdown button:hover {
+    background: #f0f4f1;
+}
+
+/* Delete button */
+.transaction-dropdown .delete-action {
+    color: #d14343;
+}
+
+.transaction-dropdown .delete-action:hover {
+    background: #fff0f0;
 }
 
 @media (max-width: 700px) {

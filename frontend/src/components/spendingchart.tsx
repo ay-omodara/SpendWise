@@ -28,8 +28,6 @@ function SpendingChart({ expenses }: SpendingChartProps) {
   return (
     <section className="spendingchart-main">
 
-      <h2>Spending Overview</h2>
-      <p>Your spending breakdown this month.</p>
 
       <div className="chart-categories">
 

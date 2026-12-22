@@ -31,3 +31,23 @@ button {
   min-height: 100vh;
   overflow-x: hidden;
 }
+
+.app-layout {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.app-content {
+  min-width: 0;
+  transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+.app-content.sidebar-expanded {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+}
+
+.app-content.sidebar-collapsed {
+  margin-left: 75px;
+  width: calc(100% - 75px);
+}
