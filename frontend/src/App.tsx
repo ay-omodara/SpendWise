@@ -8,6 +8,7 @@ import Dashboard from './pages/Dashboard'
 import type { UserProfile } from './pages/onboarding'
 import Transactions from './pages/Transactions'
 import Sidebar from './components/sidebar'
+import Analytics from './pages/Analytics'
 
 export type Page =
   | 'dashboard'
@@ -120,9 +121,13 @@ function handleDeleteExpense(expenseId: number) {
                 onAddExpense={handleAddExpense}
               />
             ) : activePage === 'transactions' ? (
-              <Transactions expenses={expenses} profile={profile} handleEditExpense = {handleEditExpense} handleDuplicateExpense = {handleDuplicateExpense} handleDeleteExpense = {handleDeleteExpense}/>
+              <Transactions expenses={expenses} 
+                            profile={profile} 
+                            handleEditExpense = {handleEditExpense} 
+                            handleDuplicateExpense = {handleDuplicateExpense} 
+                            handleDeleteExpense = {handleDeleteExpense}/>
             ) : activePage === 'analytics' ? (
-              <div>Analytics page coming soon</div>
+              <Analytics expenses={expenses} profile={profile}/>
             ) : activePage === 'categories' ? (
               <div>Categories page coming soon</div>
             ) : (

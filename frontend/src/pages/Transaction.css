@@ -218,7 +218,7 @@
     padding: 20px;
   }
 }
-```css
+
 /* Keep the transactions page within the viewport */
 .transactions-page {
   height: 100vh;
